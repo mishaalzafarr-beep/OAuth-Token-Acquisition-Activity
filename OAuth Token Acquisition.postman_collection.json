@@ -1,0 +1,333 @@
+{
+  "info": {
+    "_postman_id": "596d99b9-8d4c-467b-9f2e-0b4973215abf",
+    "name": "OAuth Token Acquisition",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56327432",
+    "_collection_link": "https://go.postman.co/collection/56327432-596d99b9-8d4c-467b-9f2e-0b4973215abf?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.environment.set('access_token', jsonData.access_token);\r",
+              "\r",
+              "const expiresAt = Date.now() + (jsonData.expires_in * 1000);\r",
+              "\r",
+              "pm.environment.set('token_expiry', expiresAt.toString());\r",
+              "\r",
+              "console.log('Access token saved successfully.');\r",
+              "console.log('Token expires at:', new Date(expiresAt));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text",
+              "uuid": "be3d4b79-b333-418d-bc2d-1c7ececfc901"
+            },
+            {
+              "key": "client_id",
+              "value": "{{client_id}}",
+              "type": "text",
+              "uuid": "88f25433-8ab4-44bc-8c49-4781517fe93f"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{client_secret}}",
+              "type": "text",
+              "uuid": "c5c18a50-602c-45cb-af98-de90e73bdc20"
+            },
+            {
+              "key": "scope",
+              "value": "{{scope}}",
+              "type": "text",
+              "uuid": "dc8b5c61-0708-44a9-919f-e879308ec797"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/oauth/token",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "oauth",
+            "token"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "text",
+                  "uuid": "be3d4b79-b333-418d-bc2d-1c7ececfc901"
+                },
+                {
+                  "key": "client_id",
+                  "value": "client-7a3d9f12",
+                  "type": "text",
+                  "uuid": "88f25433-8ab4-44bc-8c49-4781517fe93f"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "s3cr3t_k3y_8b1c4d56e",
+                  "type": "text",
+                  "uuid": "c5c18a50-602c-45cb-af98-de90e73bdc20"
+                },
+                {
+                  "key": "scope",
+                  "value": "read write",
+                  "type": "text",
+                  "uuid": "dc8b5c61-0708-44a9-919f-e879308ec797"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/oauth/token",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRfaWQiOiJjbGllbnQtN2EzZDlmMTIiLCJzY29wZSI6InJlYWQgd3JpdGUiLCJpYXQiOjE2MTYyMzkwMjIsImV4cCI6MTYxNjIzOTA4Mn0.4c8e44c9c9e22e88e98d6b0b7b9e5c9d\",\r\n  \"token_type\": \"bearer\",\r\n  \"expires_in\": 60\r\n}"
+        },
+        {
+          "name": "Invalid Client",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "text",
+                  "uuid": "be3d4b79-b333-418d-bc2d-1c7ececfc901"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text",
+                  "uuid": "88f25433-8ab4-44bc-8c49-4781517fe93f"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "wrong_secret",
+                  "type": "text",
+                  "uuid": "c5c18a50-602c-45cb-af98-de90e73bdc20"
+                },
+                {
+                  "key": "scope",
+                  "value": "{{scope}}",
+                  "type": "text",
+                  "uuid": "dc8b5c61-0708-44a9-919f-e879308ec797"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/oauth/token",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "body": "{\r\n  \"error\": \"invalid_client\",\r\n  \"error_description\": \"Client authentication failed\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Products",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const token = pm.environment.get('access_token');\r",
+              "const expiry = pm.environment.get('token_expiry');\r",
+              "\r",
+              "if (!token || Date.now() > parseInt(expiry)) {\r",
+              "\r",
+              "    console.log('Token missing or expired. Refreshing token...');\r",
+              "\r",
+              "    const tokenRequest = {\r",
+              "        url: pm.environment.get('base_url') + '/oauth/token',\r",
+              "        method: 'POST',\r",
+              "        header: {\r",
+              "            'Content-Type': 'application/x-www-form-urlencoded'\r",
+              "        },\r",
+              "        body: {\r",
+              "            mode: 'urlencoded',\r",
+              "            urlencoded: [\r",
+              "                { key: 'grant_type', value: 'client_credentials' },\r",
+              "                { key: 'client_id', value: pm.environment.get('client_id') },\r",
+              "                { key: 'client_secret', value: pm.environment.get('client_secret') },\r",
+              "                { key: 'scope', value: pm.environment.get('scope') }\r",
+              "            ]\r",
+              "        }\r",
+              "    };\r",
+              "\r",
+              "    pm.sendRequest(tokenRequest, (err, res) => {\r",
+              "\r",
+              "        if (err) {\r",
+              "            console.error('Token refresh failed');\r",
+              "            return;\r",
+              "        }\r",
+              "\r",
+              "        const json = res.json();\r",
+              "\r",
+              "        pm.environment.set('access_token', json.access_token);\r",
+              "\r",
+              "        const newExpiry = Date.now() + (json.expires_in * 1000);\r",
+              "\r",
+              "        pm.environment.set('token_expiry', newExpiry.toString());\r",
+              "\r",
+              "        console.log('Token refreshed successfully.');\r",
+              "    });\r",
+              "\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Authorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer *",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n  \"products\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"Widget\",\r\n      \"price\": 9.99\r\n    },\r\n    {\r\n      \"id\": 2,\r\n      \"name\": \"Gadget\",\r\n      \"price\": 24.99\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "name": "Unauthorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "code": 401,
+          "_postman_previewlanguage": null,
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n  \"error\": \"unauthorized\",\r\n  \"error_description\": \"Invalid or expired token\"\r\n}"
+        }
+      ]
+    }
+  ]
+}
